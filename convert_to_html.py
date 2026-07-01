@@ -458,16 +458,25 @@ def render_citations(citations):
         return ""
     items = []
     for c in citations:
-        title = c.get("title") or c.get("text") or ""
-        url = c.get("url") or c.get("link") or ""
-        snippet = c.get("snippet") or c.get("text") or ""
+        # 兼容两种引用结构：
+        #   1) 扁平: {title, url, snippet}
+        #   2) Claude 格式: {uuid, start_index, end_index, details: {type, url, ...}}
+        details = c.get("details") or {}
+        title = c.get("title") or details.get("title") or details.get("text") or ""
+        url = c.get("url") or c.get("link") or details.get("url") or ""
+        snippet = c.get("snippet") or details.get("snippet") or c.get("text") or ""
+        # 无 title 时从 URL 提取可读域名作为显示文本
+        display = title
+        if not display and url:
+            m = re.match(r'https?://([^/]+)', url)
+            display = m.group(1) if m else url
         parts = []
         if url:
             parts.append(
-                f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(title) if title else esc(url)}</a>'
+                f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(display)}</a>'
             )
-        elif title:
-            parts.append(esc(title))
+        elif display:
+            parts.append(esc(display))
         if snippet and snippet != title:
             parts.append(f'<span class="cite-snippet">{esc(snippet[:180])}</span>')
         items.append("<li>" + " — ".join(parts) + "</li>")
