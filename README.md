@@ -10,7 +10,7 @@
 - **Claude.com 风格** — 暖奶油画布 (`#faf9f5`) + 珊瑚强调色 (`#cc785c`) + Cormorant Garamond 衬线标题
 - **Markdown 渲染** — 标题、列表、表格、代码块、引用块、链接全部渲染
 - **工具调用展示** — `bash_tool`、`web_search`、`create_file`、`str_replace` 等按类型定制展示，含编辑前后 diff 对比
-- **隐私脱敏** — 自动移除账号 UUID、遮蔽本地文件路径、邮箱用户名、API 密钥
+- **可选隐私脱敏** — 公开分享导出结果时可用 `--sanitize` 遮蔽本地路径、邮箱、API 密钥
 - **目录索引** — 可搜索的对话列表页，显示摘要、消息数、日期
 - **离线自包含** — 每个 HTML 内嵌 CSS/JS，无需联网即可查看（字体走 Google Fonts CDN，离线时回退系统字体）
 
@@ -106,17 +106,19 @@ start output_dir/index.html
 ## 命令行参数
 
 ```
-python3 convert_to_html.py [input.json] [output_dir] [--no-sanitize]
+python3 convert_to_html.py [input.json] [output_dir] [--sanitize]
 
 参数:
   input            输入 JSON 文件路径（默认: 脚本同目录/conversations.json）
   output           输出目录（默认: 输入文件同目录/html_<文件名>）
-  --no-sanitize    关闭隐私脱敏（不推荐）
+  --sanitize       开启隐私脱敏（适合公开分享导出结果时使用）
 ```
 
 ## 隐私保护
 
-默认开启脱敏，处理以下敏感信息：
+默认**不做脱敏**，忠实渲染对话原始内容，方便你查看自己的记录。
+
+当你需要把导出的 HTML **公开分享**（如发到网上、放进博客）时，加 `--sanitize` 选项，会自动处理以下敏感信息：
 
 | 类型 | 处理方式 | 示例 |
 |------|---------|------|
@@ -125,7 +127,7 @@ python3 convert_to_html.py [input.json] [output_dir] [--no-sanitize]
 | 邮箱 | 用户名替换为 `***` | `john@example.com` → `***@example.com` |
 | API 密钥 | 截断隐藏 | `sk-abc123...` → `sk-abc123…(已隐藏)` |
 
-使用 `--no-sanitize` 可关闭（不推荐，除非你确认数据不含敏感信息）。
+> 注意：账号 UUID 字段无论是否加 `--sanitize` 都会被移除，因为它只是内部标识，对阅读没有意义。
 
 ## 示例
 

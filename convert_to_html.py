@@ -16,7 +16,7 @@
 若不传参，默认输入为脚本同目录下的 conversations.json，
 输出到同目录下的 html_conversations/ 子目录。
 
-隐私保护：默认对账号 UUID、本地文件路径、邮箱、API 密钥等做脱敏处理。
+隐私保护：默认不做脱敏（忠实渲染原始内容），加 --sanitize 选项可在公开分享导出结果时遮蔽本地路径、邮箱、API 密钥等。
 """
 import json
 import os
@@ -842,7 +842,7 @@ def main():
     )
     parser.add_argument("input", nargs="?", help="输入 JSON 文件路径（默认: 脚本目录/conversations.json）")
     parser.add_argument("output", nargs="?", help="输出目录（默认: 输入文件同目录/html_<文件名>）")
-    parser.add_argument("--no-sanitize", action="store_true", help="关闭隐私脱敏（不推荐）")
+    parser.add_argument("--sanitize", action="store_true", help="开启隐私脱敏：遮蔽本地路径、邮箱、API 密钥等（适合公开分享导出结果时使用）")
     args = parser.parse_args()
 
     src, out_dir = resolve_io(args)
@@ -866,7 +866,7 @@ def main():
         print("错误：JSON 顶层不是列表", file=sys.stderr)
         sys.exit(1)
 
-    sanitize = not args.no_sanitize
+    sanitize = args.sanitize
     os.makedirs(out_dir, exist_ok=True)
 
     file_infos = []
@@ -904,7 +904,7 @@ def main():
 
     print(f"\n索引 : {index_path}")
     print(f"目录 : {out_dir}")
-    print(f"共生成 {len(data)} 个对话 + 1 个索引" + ("（已脱敏）" if sanitize else "（未脱敏）"))
+    print(f"共生成 {len(data)} 个对话 + 1 个索引" + ("（已脱敏）" if sanitize else ""))
 
 
 if __name__ == "__main__":
