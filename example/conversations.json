@@ -1,0 +1,108 @@
+[
+  {
+    "uuid": "sample-conv-001",
+    "name": "示例对话：项目方案讨论",
+    "summary": "这是一段**示例摘要**，展示导出效果。实际使用时替换为你的 conversations.json 即可。",
+    "created_at": "2026-06-01T08:00:00Z",
+    "updated_at": "2026-06-01T09:30:00Z",
+    "account": {
+      "uuid": "demo-account-uuid"
+    },
+    "chat_messages": [
+      {
+        "uuid": "msg-001",
+        "text": "帮我规划一个 AI agent 桌面应用的开发步骤",
+        "content": [
+          {
+            "type": "text",
+            "text": "帮我规划一个 AI agent 桌面应用的开发步骤，要支持插件和知识库。"
+          }
+        ],
+        "sender": "human",
+        "created_at": "2026-06-01T08:00:00Z",
+        "attachments": [],
+        "files": []
+      },
+      {
+        "uuid": "msg-002",
+        "text": "我来帮你规划。",
+        "content": [
+          {
+            "type": "text",
+            "text": "好，分三步走：\n\n## 1. 环境搭建\n先  仓库并安装依赖：\n\n\n## 2. 核心开发\n- 实现 **插件系统**\n- 接入知识库\n\n## 3. 测试发布\n运行测试后打包。"
+          },
+          {
+            "type": "tool_use",
+            "name": "web_search",
+            "input": {
+              "query": "python desktop agent framework 2026"
+            }
+          },
+          {
+            "type": "tool_result",
+            "name": "web_search",
+            "content": [
+              {
+                "type": "text",
+                "text": "找到 3 个相关框架：Textual, Tauri, Electron..."
+              }
+            ],
+            "is_error": false
+          },
+          {
+            "type": "text",
+            "text": "搜索结果显示主流方案有 Textual、Tauri、Electron，建议根据团队技术栈选择。",
+            "citations": [
+              {
+                "title": "Textual 官网",
+                "url": "https://textual.textualize.io",
+                "snippet": "一个用于构建 TUI 应用的 Python 框架。"
+              }
+            ]
+          }
+        ],
+        "sender": "assistant",
+        "created_at": "2026-06-01T08:05:00Z",
+        "attachments": [],
+        "files": []
+      },
+      {
+        "uuid": "msg-003",
+        "text": "选 Textual，帮我生成项目脚手架",
+        "content": [
+          {
+            "type": "text",
+            "text": "选 Textual，帮我生成项目脚手架"
+          }
+        ],
+        "sender": "human",
+        "created_at": "2026-06-01T08:10:00Z",
+        "attachments": [],
+        "files": []
+      },
+      {
+        "uuid": "msg-004",
+        "text": "已生成。",
+        "content": [
+          {
+            "type": "tool_use",
+            "name": "create_file",
+            "input": {
+              "description": "创建主入口",
+              "path": "/home/user/main.py",
+              "file_text": "from textual.app import App\n\nclass MyApp(App):\n    def compose(self):\n        yield Header()\n\nif __name__ == \"__main__\":\n    MyApp().run()"
+            }
+          },
+          {
+            "type": "text",
+            "text": "脚手架已生成，包含  入口文件。运行  即可启动。"
+          }
+        ],
+        "sender": "assistant",
+        "created_at": "2026-06-01T08:15:00Z",
+        "attachments": [],
+        "files": []
+      }
+    ]
+  }
+]

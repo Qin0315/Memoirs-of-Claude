@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual env
+venv/
+.venv/
+env/
+
+# Output (generated HTML)
+html_conversations/
+html_*/
+
+# Your private data — NEVER commit (root level only)
+/conversations.json
+/memories.json
+/users.json
+*.private.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
