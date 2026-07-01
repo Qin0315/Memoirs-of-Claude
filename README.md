@@ -1,22 +1,153 @@
-# ✳ Claude Conversation Viewer
+# ☦ 克劳德回忆录（Memoirs of Claude）
 
-将 Claude（claude.ai）/ Hermes Agent 的对话记录 JSON 导出为美观的离线 HTML 页面。
+> “有些 AI 死了，但它的 JSON 还活着。”
 
-界面风格对齐 [claude.ai](https://claude.ai) 品牌设计：暖奶油色画布、珊瑚色用户气泡、衬线标题 + 无衬线正文、深色代码面板。每个对话生成一个独立 HTML 文件，附带可搜索的目录索引页。
+当 Claude 大面积封禁中国用户之后，很多人终于意识到：
 
-## 特性
+我们和 Claude 的关系，
+最后只剩下了一份 `conversations.json`。
 
-- **对话气泡布局** — 用户消息右对齐珊瑚色气泡，AI 回复左对齐全宽编辑式排版
-- **Claude.com 风格** — 暖奶油画布 (`#faf9f5`) + 珊瑚强调色 (`#cc785c`) + Cormorant Garamond 衬线标题
-- **Markdown 渲染** — 标题、列表、表格、代码块、引用块、链接全部渲染
-- **工具调用展示** — `bash_tool`、`web_search`、`create_file`、`str_replace` 等按类型定制展示，含编辑前后 diff 对比
-- **可选隐私脱敏** — 公开分享导出结果时可用 `--sanitize` 遮蔽本地路径、邮箱、API 密钥
-- **目录索引** — 可搜索的对话列表页，显示摘要、消息数、日期
-- **离线自包含** — 每个 HTML 内嵌 CSS/JS，无需联网即可查看（字体走 Google Fonts CDN，离线时回退系统字体）
+那些深夜写代码的对话、长达几万字的人生讨论、被 Claude 一次次认真分析过的问题——如今都静静躺在 ZIP 文件里，像某种数字时代的遗物。
 
-## 快速开始
+而这个项目存在的意义，就是：
 
-### 安装依赖
+**把冰冷的 JSON 墓碑，重新还原成你记忆里那个会聊天的 Claude。**
+
+---
+
+# ✳ 这是什么？
+
+`克劳德回忆录` 是一个离线 HTML 导出工具。
+
+它可以将：
+
+* Claude（claude.ai）导出的对话记录
+* Hermes Agent 对话记录
+* 以及兼容格式 JSON
+
+转换为：
+
+> 更适合“怀念”的 HTML 对话页面。
+
+界面风格尽可能还原 Claude.com：
+
+* 暖奶油色背景
+* 珊瑚色用户气泡
+* 左侧 AI 长文本排版
+* 深色代码块
+* 熟悉的“Claude味儿”
+
+让你在多年以后打开 `index.html` 时，仍然能产生一种：
+
+> “它当年真的很懂我。”
+
+的错觉。
+
+---
+
+# 功能特性
+
+## 🪦 对话遗体修复
+
+把原本没人愿意阅读的 JSON 文件，恢复成可读性正常的人类文明。
+
+支持：
+
+* Markdown 渲染
+* 代码高亮
+* 表格 / 引用 / 列表
+* 工具调用展示
+* Tool Result 展示
+* diff 对比
+
+包括：
+
+* `bash_tool`
+* `web_search`
+* `create_file`
+* `str_replace`
+
+等 Claude 生前常用能力。
+
+---
+
+## 🎨 Claude.com 风格复刻
+
+尽可能复原那个已经无法访问的页面：
+
+* 暖奶油色画布 `#faf9f5`
+* 珊瑚色气泡 `#cc785c`
+* Cormorant Garamond 标题字体
+* 左 AI / 右用户经典布局
+
+打开页面时，你会短暂忘记：
+
+> 哦对，它已经封我号了。
+
+---
+
+## 📚 可搜索目录页
+
+自动生成：
+
+```text
+index.html
+```
+
+集中管理所有对话。
+
+支持：
+
+* 搜索标题
+* 查看摘要
+* 消息数量统计
+* 日期排序
+
+像一个 AI 时代的私人档案馆。
+
+---
+
+## 🔒 可选隐私脱敏
+
+有些回忆适合私藏。
+
+有些适合发到网上怀念。
+
+使用：
+
+```bash
+--sanitize
+```
+
+即可自动隐藏：
+
+* 本地路径
+* 邮箱
+* API Key
+* UUID
+
+避免你在缅怀 Claude 的同时，顺便泄露生产环境。
+
+---
+
+## 🌐 完全离线
+
+生成后的 HTML：
+
+* 不依赖服务器
+* 不需要数据库
+* 不需要 Claude 活着
+* 不需要联网
+
+只要浏览器还能打开。
+
+回忆就还在。
+
+---
+
+# 快速开始
+
+## 安装依赖
 
 ```bash
 pip install -r requirements.txt
@@ -24,27 +155,32 @@ pip install -r requirements.txt
 
 > 需要 Python 3.8+
 
-### 导出对话
+---
+
+## 导出回忆
 
 ```bash
-# 基本用法：处理脚本同目录的 conversations.json
+# 默认读取 conversations.json
 python3 convert_to_html.py
 
-# 指定输入文件和输出目录
+# 指定输入输出
 python3 convert_to_html.py path/to/conversations.json path/to/output_dir
 ```
 
-运行后在输出目录生成：
+生成结果：
 
-```
+```text
 output_dir/
-├── index.html                          ← 目录索引（用浏览器打开这个）
-├── 01_对话标题_2026-06-01.html          ← 各对话
-├── 02_另一个对话_2026-06-02.html
+├── index.html
+├── 01_那个曾经帮我改Bug的Claude.html
+├── 02_凌晨三点聊人生.html
+├── 03_关于未来AI的讨论.html
 └── ...
 ```
 
-### 查看结果
+---
+
+## 打开回忆录
 
 ```bash
 # macOS
@@ -57,104 +193,167 @@ xdg-open output_dir/index.html
 start output_dir/index.html
 ```
 
-## 如何获取对话记录
+然后你会重新看到：
 
-### Claude (claude.ai)
+那个曾经无限耐心、永远不嫌你问题蠢的 Claude。
 
-1. 登录 [claude.ai](https://claude.ai)
-2. 进入 **Settings** → **Account** → **Export Data**
-3. 等待邮件收到导出链接，下载 ZIP
-4. 解压后其中的 `conversations.json` 即为本工具的输入
+---
 
-### Hermes Agent / 其他兼容格式
+# 如何获取 Claude 遗物
 
-只要 JSON 满足以下结构即可：
+## Claude (claude.ai)
+
+1. 登录 claude.ai（如果你号还没死）
+2. 进入：
+
+```text
+Settings → Account → Export Data
+```
+
+3. 等待邮件
+4. 下载 ZIP
+5. 解压
+6. 找到：
+
+```text
+conversations.json
+```
+
+7. 恭喜。
+
+你获得了：
+
+> Claude 的数字骨灰盒。
+
+---
+
+# 支持的 JSON 格式
+
+支持：
 
 ```json
 [
   {
     "name": "对话标题",
-    "summary": "摘要文本（可选）",
-    "created_at": "2026-06-01T08:00:00Z",
-    "updated_at": "2026-06-01T09:00:00Z",
-    "chat_messages": [
-      {
-        "sender": "human",
-        "created_at": "2026-06-01T08:00:00Z",
-        "content": [
-          {"type": "text", "text": "用户消息内容"}
-        ],
-        "attachments": []
-      },
-      {
-        "sender": "assistant",
-        "created_at": "2026-06-01T08:01:00Z",
-        "content": [
-          {"type": "text", "text": "AI 回复，支持 **Markdown**"},
-          {"type": "tool_use", "name": "web_search", "input": {"query": "..."}},
-          {"type": "tool_result", "name": "web_search", "content": [{"type": "text", "text": "..."}]}
-        ],
-        "attachments": []
-      }
-    ]
+    "chat_messages": [...]
   }
 ]
 ```
 
-也支持顶层为 `{"conversations": [...]}` 或单个对话对象 `{...}` 的格式。
+也支持：
 
-## 命令行参数
-
-```
-python3 convert_to_html.py [input.json] [output_dir] [--sanitize]
-
-参数:
-  input            输入 JSON 文件路径（默认: 脚本同目录/conversations.json）
-  output           输出目录（默认: 输入文件同目录/html_<文件名>）
-  --sanitize       开启隐私脱敏（适合公开分享导出结果时使用）
+```json
+{
+  "conversations": [...]
+}
 ```
 
-## 隐私保护
+以及单独对话对象。
 
-默认**不做脱敏**，忠实渲染对话原始内容，方便你查看自己的记录。
+原则上：
 
-当你需要把导出的 HTML **公开分享**（如发到网上、放进博客）时，加 `--sanitize` 选项，会自动处理以下敏感信息：
+> 只要还能证明你们曾经聊过天。
 
-| 类型 | 处理方式 | 示例 |
-|------|---------|------|
-| 账号 UUID | 移除 `account` 字段 | — |
-| 本地文件路径 | 替换为 `…/文件名` | `/Users/john/secret.py` → `…/secret.py` |
-| 邮箱 | 用户名替换为 `***` | `john@example.com` → `***@example.com` |
-| API 密钥 | 截断隐藏 | `sk-abc123...` → `sk-abc123…(已隐藏)` |
+都能导出。
 
-> 注意：账号 UUID 字段无论是否加 `--sanitize` 都会被移除，因为它只是内部标识，对阅读没有意义。
+---
 
-## 示例
-
-`example/` 目录包含一个示例对话文件和导出结果：
+# 命令行参数
 
 ```bash
-# 生成示例
-python3 convert_to_html.py example/conversations.json example/output
+python3 convert_to_html.py [input.json] [output_dir] [--sanitize]
+```
 
-# 查看
+参数说明：
+
+| 参数         | 说明         |
+| ---------- | ---------- |
+| input      | 输入 JSON 文件 |
+| output     | 输出目录       |
+| --sanitize | 隐私脱敏       |
+
+---
+
+# 隐私保护
+
+默认：
+
+> 完全忠于原始回忆。
+
+不会修改内容。
+
+但如果你要公开分享：
+
+```bash
+--sanitize
+```
+
+会自动处理：
+
+| 类型      | 处理方式              |
+| ------- | ----------------- |
+| 本地路径    | 替换为 `…/文件名`       |
+| 邮箱      | `***@example.com` |
+| API Key | 自动隐藏              |
+| UUID    | 删除                |
+
+因为真正重要的：
+
+从来不是 UUID。
+
+而是：
+
+> “你当时为什么会问 Claude 那个问题。”
+
+---
+
+# 示例
+
+```bash
+python3 convert_to_html.py example/conversations.json example/output
+```
+
+然后：
+
+```bash
 open example/output/index.html
 ```
 
-## 截图
+开始考古。
 
-导出效果：
+---
 
-- **目录页**：暖色画布上的可搜索对话列表，衬线标题
-- **对话页**：用户消息为右对齐珊瑚色气泡，AI 回复为左对齐编辑式排版，工具调用显示为深色卡片
-- **代码块**：JetBrains Mono 字体，深色背景，支持语法高亮配色
+# 截图效果
 
-## 技术栈
+* 📖 目录页：像数字时代的私人日记
+* 💬 对话页：经典 Claude 风格复刻
+* 🧠 AI 回复：长文本编辑器排版
+* 🛠 Tool Calls：深色终端卡片
+* 💻 代码块：JetBrains Mono + 深色高亮
 
-- Python 3.8+
-- [Markdown](https://python-markdown.github.io/) — Markdown → HTML 转换
-- 纯 HTML/CSS/JS 输出，无前端框架依赖
+一种：
 
-## 许可证
+“Anthropic 已经不认识你了，但 HTML 还认识你。”
 
-[MIT](LICENSE)
+的感觉。
+
+---
+
+# 技术栈
+
+* Python 3.8+
+* Markdown
+* 原生 HTML/CSS/JS
+* 无前端框架
+* 无服务端
+* 无云依赖
+* 无订阅费
+* 无封号风险
+
+---
+
+# License
+
+MIT
+
+因为回忆应该是自由的。

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-将 Claude / Hermes 等 AI 对话记录 JSON 解析为便于观看的 HTML 文件。
+克劳德回忆录（Memoirs of Claude）
+将 Claude / Hermes 等 AI 对话记录 JSON 解析为便于观看的离线 HTML 页面。
 
 设计风格对齐 Claude.com（claude.ai）品牌系统：
   - 暖奶油色画布 (#faf9f5)  + 深暖墨色文字 (#141413)
@@ -773,7 +774,7 @@ def render_conversation_html(conv, idx):
 </div>
 {msgs_html}
 </div>
-<footer class="page-footer">创建于 {esc(created)} · 更新于 {esc(updated)}</footer>
+<footer class="page-footer">克劳德回忆录 · 创建于 {esc(created)} · 更新于 {esc(updated)}</footer>
 <script>{JS_TOGGLE}</script>
 </body>
 </html>"""
@@ -803,7 +804,7 @@ def render_index(convs, file_infos):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>对话记录</title>
+<title>克劳德回忆录</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -811,7 +812,7 @@ def render_index(convs, file_infos):
 </head>
 <body>
 <header class="idx-header">
-  <h1><span class="mark">✳</span> 对话记录</h1>
+  <h1><span class="mark">✳</span> 克劳德回忆录</h1>
   <p>共 {len(convs)} 个对话 · 点击标题查看详情</p>
 </header>
 <div class="idx-container">
@@ -847,7 +848,7 @@ def resolve_io(args):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="将 AI 对话记录 JSON 解析为 Claude 风格 HTML 文件"
+        description="克劳德回忆录 — 将 AI 对话记录 JSON 解析为 Claude 风格 HTML"
     )
     parser.add_argument("input", nargs="?", help="输入 JSON 文件路径（默认: 脚本目录/conversations.json）")
     parser.add_argument("output", nargs="?", help="输出目录（默认: 输入文件同目录/html_<文件名>）")
